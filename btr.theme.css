@@ -44,6 +44,10 @@
 
 /* To change stuff like the colors, transparency and background image, change the variables inside the root {}, do NOT change the @import url() */
 
+/* last updated 12/31 */
+
+/* url: @dark https://raw.githubusercontent.com/immaturegoat/vencord-themes/main/btr.theme.css */
+
 @import url(https://mwittrien.github.io/BetterDiscordAddons/Themes/BasicBackground/BasicBackground.css);
 
 :root {
@@ -108,7 +112,7 @@
 }
 
 
-/* hides the watermark */
+/* hides the watermark at top left */
 html:root:only-child > head + body
 div[class*="bar_"] > div[class*="title_"]::after {
     content: none !important;
@@ -131,4 +135,12 @@ div[class*="bar_"] > div[class*="title_"]::after {
     [class*="reaction_"]:hover {
         transform: none;
     }
+}
+
+/* hides watermark in bottom right of settings popup */
+html:root:not(#watermark-override) [class*="modalContentInner__"]::after,
+html:root:not(#watermark-override) [class*="standardSidebarView_"]::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
 }
